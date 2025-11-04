@@ -78,7 +78,7 @@ def get_agent_names(session: Session) -> List[str]:
 
         agent_names = []
         agent_names = [row[1] for row in agent_results]
-        # results += "Other"
+        agent_names += ["Other"]
         return agent_names
     except:
         return ["Other"]
@@ -898,7 +898,11 @@ def main():
         agent_schema = st.text_input("Agent Schema", value="AGENTS")
     with col3:
         agent_names = get_agent_names(session)
-        agent_name = st.selectbox("Agent Name", agent_names)
+        agent_name = st.selectbox(
+            "Agent Name - Select Other for Manual Entry", agent_names)
+        if agent_name == "Other":
+            agent_name = st.text_input(
+                "Manually Enter Agent Name", value="Other")
 
     # Process button
     if st.button("🚀 Generate Permission Script", type="primary"):
