@@ -69,12 +69,13 @@ def get_snowflake_session() -> Optional[Session]:
         return None
 
 
-def get_agent_names(session: Session) -> List[str]:
+def get_agent_names(session: Session, agent_database: str, agent_schema: str) -> List[str]:
     try:
         agent_results = session.sql(
-            "SHOW AGENTS IN SCHEMA snowflake_intelligence.agents").collect()
+            f"SHOW AGENTS IN SCHEMA {agent_database}.{agent_schema}").collect()
         if not agent_results:
-            print("⚠️  No agents found in SNOWFLAKE_INTELLIGENCE.AGENTS schema")
+            print(
+                f"⚠️  No agents found in {agent_database}.{agent_schema} schema")
 
         agent_names = []
         agent_names = [row[1] for row in agent_results]
@@ -897,7 +898,7 @@ def main():
     with col2:
         agent_schema = st.text_input("Agent Schema", value="AGENTS")
     with col3:
-        agent_names = get_agent_names(session)
+        agent_names = get_agent_names(session, agent_database, agent_schema)
         agent_name = st.selectbox(
             "Agent Name - Select Other for Manual Entry", agent_names)
         if agent_name == "Other":
